@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Document</title>
+</head>
+
+<body>
+    <center>
+    <h2>JavaScript Class Inheritance</h2>
+
+    <p id="details1"></p>
+    <p id="greetings1"></p>
+    <script>
+        class Student {
+            constructor(name) {
+                this.studentName = name;
+            }
+            static hello() {
+                return "Hello!!";
+            }
+            static welcome(x) {
+                return "Welcome " + x.studentName;
+            }
+            hi() {
+                return "Hi " + this.studentName;
+            }
+        }
+
+        class Grade extends Student {
+            constructor(name, grade) {
+                super(name);
+                this.studentGrade = grade;
+            }
+
+            show() {
+                return this.hi() + ', ' + this.studentGrade;
+            }
+        }
+
+        let myStudent1 = new Grade("Tina", "grade 6");
+        document.getElementById("details1").innerHTML = myStudent1.show();
+        document.getElementById("greetings1").innerHTML = Student.hello();
+    </script>
+</body>
+
+</html>
